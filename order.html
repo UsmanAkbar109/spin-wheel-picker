@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Winner Order Setup — Spin wheel picker</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 32V2a30 30 0 0 1 30 30z' fill='%231d7bd8'/%3E%3Cpath d='M32 32h30a30 30 0 0 1-30 30z' fill='%23d92136'/%3E%3Cpath d='M32 32v30A30 30 0 0 1 2 32z' fill='%23f7d046'/%3E%3Cpath d='M32 32H2A30 30 0 0 1 32 2z' fill='%23229a48'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f7f7f9'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Separate drag-and-drop winner order screen synced live with the Spin wheel picker."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="order-page">
+    <main class="order-shell">
+      <header class="order-header">
+        <div class="order-title-group">
+          <h1>Winner Order Setup</h1>
+          <p class="order-subtitle">
+            Keep this page on a separate screen or browser tab. Changes sync live with the Spin Wheel screen without showing the order there.
+          </p>
+        </div>
+
+        <div class="sync-status" aria-live="polite">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-status-text">Synced live</span>
+        </div>
+      </header>
+
+      <section class="order-card" aria-label="Custom winner order controls">
+        <div class="order-controls-bar">
+          <label class="switch-row" for="custom-order-toggle">
+            <input
+              id="custom-order-toggle"
+              class="switch-input"
+              type="checkbox"
+            />
+            <span>Use custom winner order</span>
+          </label>
+          <p id="mode-note" class="mode-note">
+            Off — the wheel picks randomly.
+          </p>
+        </div>
+
+        <div class="order-toolbar">
+          <button id="match-wheel-btn" class="panel-btn" type="button">
+            Match wheel order
+          </button>
+          <button id="randomize-order-btn" class="panel-btn" type="button">
+            Randomize order
+          </button>
+          <button id="restore-round-btn" class="panel-btn panel-btn-ghost" type="button" hidden>
+            Restore names
+          </button>
+          <button
+            id="remote-spin-btn"
+            class="panel-btn btn-spin-remote"
+            type="button"
+            title="Trigger a spin on the open wheel screen"
+          >
+            Spin wheel
+          </button>
+        </div>
+
+        <div id="order-empty" class="order-empty" hidden>
+          No names on the wheel yet. Add names on the Spin Wheel screen or below to arrange their pick order.
+        </div>
+
+        <ol id="order-list" class="order-list" aria-label="Drag and drop winner order"></ol>
+
+        <details class="order-details">
+          <summary>Edit entries directly from this screen</summary>
+          <textarea
+            id="order-entries-input"
+            class="order-textarea-quick"
+            spellcheck="false"
+            placeholder="Dan&#10;Rob&#10;Danny&#10;Eric&#10;Carmen"
+          ></textarea>
+        </details>
+      </section>
+
+      <section class="order-card picked-section" aria-label="Picked winners this round">
+        <div class="order-controls-bar">
+          <h2 id="picked-heading">Picked so far (0)</h2>
+          <button
+            id="order-clear-results-btn"
+            class="panel-btn"
+            type="button"
+            style="width: auto; height: 32px; font-size: 0.82rem; padding: 0 12px"
+          >
+            Clear results
+          </button>
+        </div>
+        <div id="picked-list" class="picked-list">
+          <span class="mode-note">No winners picked yet.</span>
+        </div>
+      </section>
+
+      <footer class="order-footer-row">
+        <label class="checkbox-row" for="hide-link-checkbox">
+          <input id="hide-link-checkbox" type="checkbox" />
+          <span>Hide "Order setup" link on wheel screen (still opens with Alt+O)</span>
+        </label>
+
+        <div class="order-footer-links">
+          <a class="text-link" href="./index.html" target="_blank" rel="noopener">
+            Open wheel screen ↗
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="./order.js"></script>
+  </body>
+</html>

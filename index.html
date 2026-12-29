@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spin wheel picker</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 32V2a30 30 0 0 1 30 30z' fill='%231d7bd8'/%3E%3Cpath d='M32 32h30a30 30 0 0 1-30 30z' fill='%23d92136'/%3E%3Cpath d='M32 32v30A30 30 0 0 1 2 32z' fill='%23f7d046'/%3E%3Cpath d='M32 32H2A30 30 0 0 1 32 2z' fill='%23229a48'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f7f7f9'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Simple, accurate dark-mode spin wheel picker with Entries, Results, remove-winner mode, and separate synced winner order setup screen."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <main class="app-shell">
+      <section class="wheel-stage" aria-label="Spin wheel">
+        <h1 class="sr-only">Spin wheel picker</h1>
+
+        <div class="wheel-container">
+          <canvas
+            id="wheel-canvas"
+            class="wheel-canvas"
+            role="img"
+            aria-label="Spin wheel showing current name entries"
+          ></canvas>
+          <div id="wheel-pointer" class="wheel-pointer" aria-hidden="true"></div>
+        </div>
+
+        <div class="winner-readout" aria-live="polite" aria-atomic="true">
+          <p id="winner-text" class="winner-text"></p>
+        </div>
+
+        <div class="stage-actions">
+          <button id="spin-btn" class="btn-spin" type="button">Spin</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Wheel entries and results">
+        <div class="panel-tabs" role="tablist" aria-label="Sidebar tabs">
+          <button
+            id="tab-entries"
+            class="tab-btn is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="pane-entries"
+          >
+            <span>Entries</span>
+            <span id="entries-count" class="tab-count"></span>
+          </button>
+          <button
+            id="tab-results"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="pane-results"
+          >
+            <span>Results</span>
+            <span id="results-count" class="tab-count"></span>
+          </button>
+        </div>
+
+        <div
+          id="pane-entries"
+          class="tab-pane is-active"
+          role="tabpanel"
+          aria-labelledby="tab-entries"
+        >
+          <div class="field-label-row">
+            <label for="entries-input" class="field-label">One name per line</label>
+          </div>
+
+          <textarea
+            id="entries-input"
+            class="entries-textarea"
+            spellcheck="false"
+            placeholder="Dan&#10;Rob&#10;Danny&#10;Eric&#10;Carmen"
+          ></textarea>
+
+          <button id="shuffle-btn" class="panel-btn" type="button">Shuffle</button>
+
+          <label class="checkbox-row" for="remove-winner-checkbox">
+            <input id="remove-winner-checkbox" type="checkbox" checked />
+            <span>Remove winner after each spin</span>
+          </label>
+        </div>
+
+        <div
+          id="pane-results"
+          class="tab-pane"
+          role="tabpanel"
+          aria-labelledby="tab-results"
+        >
+          <div class="results-list-wrap">
+            <p id="results-empty" class="results-empty">No spins yet.</p>
+            <ol id="results-list" class="results-list"></ol>
+          </div>
+
+          <div class="results-actions">
+            <button
+              id="restore-btn"
+              class="panel-btn panel-btn-ghost"
+              type="button"
+              hidden
+            >
+              Restore names to start over
+            </button>
+            <button id="clear-results-btn" class="panel-btn" type="button">
+              Clear results
+            </button>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <button
+            id="sound-toggle-btn"
+            class="subtle-icon-btn"
+            type="button"
+            aria-label="Toggle sound"
+            title="Toggle spin sound"
+          >
+            <svg
+              id="sound-icon-on"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg
+              id="sound-icon-off"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              hidden
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="sound-label">Sound</span>
+          </button>
+
+          <a
+            id="order-window-link"
+            class="subtle-icon-btn"
+            href="./order.html"
+            target="_blank"
+            rel="noopener"
+            title="Open winner order setup in a separate tab or window (Alt+O)"
+          >
+            <span>Order setup</span>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </footer>
+      </aside>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
