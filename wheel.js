@@ -273,10 +273,10 @@ export class SpinWheel {
 
       // Radial label
       const mid = start + sliceAngle / 2;
-      const hubRadius = Math.max(20, radius * 0.105);
-      const outerPad = Math.max(30, radius * 0.14);
-      const innerPad = hubRadius + 16;
-      const maxTextWidth = Math.max(30, radius - outerPad - innerPad);
+      const hubRadius = Math.max(16, radius * 0.105);
+      const outerPad = Math.max(22, radius * 0.145);
+      const innerPad = hubRadius + 12;
+      const maxTextWidth = Math.max(28, radius - outerPad - innerPad);
 
       // Compute responsive font size based on slice count and radius
       const arcPerSlice = radius * 0.62 * sliceAngle;

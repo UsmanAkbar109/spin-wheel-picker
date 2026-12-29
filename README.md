@@ -20,6 +20,7 @@ A clean, dark-mode Spin Wheel Picker built with zero dependencies (pure HTML, CS
   - **Duplicate-name safe**: Duplicate names (for example, two `Eric` entries) receive unique internal IDs so dragging one instance won't confuse the other.
   - **Shuffle-safe**: Shuffling the wheel on `index.html` rearranges the wheel wedges visually without scrambling your custom pick order on `order.html`.
   - Includes a toggle to enable/disable custom order, a **Spin wheel** remote button, live **Picked so far** summary, and an option to hide the **Order setup** link on the wheel screen (still accessible via `Alt+O`).
+- **Responsive on All Devices**: Adapts cleanly to wide PCs, laptops, tablets (portrait & landscape), mobile phones (including small screens and short landscape), with `100dvh` sizing, safe-area insets, `16px` mobile textarea (no iOS auto-zoom), and touch drag-and-drop support via the grip handle on `order.html`.
 
 ## Run Locally
 

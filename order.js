@@ -180,7 +180,65 @@ function render() {
     moveBtns.append(upBtn, downBtn);
     li.appendChild(moveBtns);
 
-    // HTML5 Drag and Drop
+    // Touch / Pen Drag and Drop via grip handle (mobile & tablet)
+    handle.addEventListener("pointerdown", (startEvent) => {
+      if (startEvent.pointerType === "mouse") return;
+      startEvent.preventDefault();
+      handle.setPointerCapture(startEvent.pointerId);
+
+      const sourceId = entry.id;
+      let targetId = null;
+      let lastOverEl = null;
+      li.classList.add("is-touch-dragging");
+
+      const clearOver = () => {
+        if (lastOverEl) {
+          lastOverEl.classList.remove("is-drag-over");
+          lastOverEl = null;
+        }
+      };
+
+      const onMove = (moveEvent) => {
+        const elUnder = document.elementFromPoint(
+          moveEvent.clientX,
+          moveEvent.clientY
+        );
+        const itemUnder = elUnder?.closest?.(".order-item");
+        if (itemUnder && orderList.contains(itemUnder) && itemUnder !== li) {
+          if (lastOverEl !== itemUnder) {
+            clearOver();
+            itemUnder.classList.add("is-drag-over");
+            lastOverEl = itemUnder;
+          }
+          targetId = itemUnder.dataset.entryId || null;
+        } else {
+          clearOver();
+          targetId = null;
+        }
+      };
+
+      const cleanup = () => {
+        li.classList.remove("is-touch-dragging");
+        clearOver();
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+        handle.removeEventListener("pointercancel", cleanup);
+      };
+
+      const onUp = () => {
+        const dropId = targetId;
+        cleanup();
+        if (dropId && dropId !== sourceId) {
+          moveOrderItem(sourceId, dropId);
+        }
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+      handle.addEventListener("pointercancel", cleanup);
+    });
+
+    // HTML5 Drag and Drop (desktop mouse)
     li.addEventListener("dragstart", (event) => {
       draggedId = entry.id;
       li.classList.add("is-dragging");
